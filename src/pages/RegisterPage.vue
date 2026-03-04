@@ -21,7 +21,7 @@ async function submit() {
     await authStore.register({ name: name.value, email: email.value, password: password.value })
     router.push('/dashboard')
   } catch (e) {
-    error.value = e.message || 'Registration failed. Please try again.'
+    error.value = e.response?.data?.error || e.message || 'Registration failed. Please try again.'
   } finally {
     loading.value = false
   }

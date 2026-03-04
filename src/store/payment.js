@@ -17,10 +17,7 @@ export const usePaymentStore = defineStore('payment', () => {
     loading.value = true
     error.value = ''
     try {
-      const initial = await paymentService.getPayments()
-      if (Array.isArray(initial) && initial.length) {
-        transactions.value = initial
-      }
+      transactions.value = await paymentService.getPayments()
       return transactions.value
     } catch (err) {
       error.value = err.message || 'Failed to load payments.'

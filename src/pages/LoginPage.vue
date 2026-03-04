@@ -22,7 +22,7 @@ async function submit() {
     const redirect = route.query.redirect || '/dashboard'
     router.push(redirect)
   } catch (e) {
-    error.value = e.message || 'Login failed. Please try again.'
+    error.value = e.response?.data?.error || e.message || 'Login failed. Please try again.'
   } finally {
     loading.value = false
   }
